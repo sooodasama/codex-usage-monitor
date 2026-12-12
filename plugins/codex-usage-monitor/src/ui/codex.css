@@ -1,0 +1,35 @@
+/* Both native and embedded surfaces reuse the upstream geometry. */
+:host(.wm-capsule-host),
+.capsule-preview-widget,
+.wm-multi-btn,
+.wm-capsule-btn {
+  font-family: 'Codex Monitor Sans', system-ui, 'Microsoft YaHei UI', sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+/* A nonactivating WebView can retain :hover after the mouse has left the HWND. */
+:host([data-native-idle]) :is(.wm-multi-btn, .wm-capsule-btn, .wm-cap-slot) {
+  background: transparent !important;
+}
+:host([data-native-idle]) :is(.wm-multi-btn, .wm-capsule-btn) {
+  color: var(--text-secondary) !important;
+}
+:root {
+  color-scheme: dark;
+  --background: #070708;
+  --card: #131317;
+  --foreground: #fff;
+  --muted-foreground: #87888f;
+  --border: rgb(255 255 255 / 0.06);
+  --card-border: rgb(255 255 255 / 0.08);
+  --primary: #2f71e3;
+  --primary-foreground: #fff;
+  --secondary: rgb(255 255 255 / 0.075);
+  --secondary-foreground: #bcbdc6;
+  --muted: rgb(255 255 255 / 0.042);
+  --error: #de5555;
+  --host-font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --host-font-mono:
+    'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+}

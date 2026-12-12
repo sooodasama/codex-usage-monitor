@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "codex_usage_monitor": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "--no-warnings",
+        "${PLUGIN_ROOT}/server.mjs",
+        "--with-overlay"
+      ],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

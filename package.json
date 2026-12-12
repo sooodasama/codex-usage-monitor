@@ -1,0 +1,21 @@
+{
+  "name": "codex-usage-monitor",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build-ui.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test": "node --no-warnings --test tests/monitor.test.mjs tests/reference.test.mjs tests/parity.test.mjs tests/compatibility.test.mjs tests/updates.test.mjs && node --no-warnings tests/routes.test.mjs",
+    "test:ui": "node scripts/test-ui.mjs",
+    "format": "prettier --write plugins/codex-usage-monitor/*.mjs plugins/codex-usage-monitor/src/ui/*.js plugins/codex-usage-monitor/src/ui/*.css scripts/*.mjs tests/*.mjs plugins/codex-usage-monitor/src/**/*.mjs plugins/codex-usage-monitor/patches/*.mjs"
+  },
+  "devDependencies": {
+    "fflate": "0.8.2",
+    "playwright": "1.58.2",
+    "prettier": "3.6.2"
+  }
+}

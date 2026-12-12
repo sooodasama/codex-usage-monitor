@@ -1,0 +1,30 @@
+name: Prepare draft release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  draft:
+    needs: check
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: monitor-windows
+          path: dist
+      - name: Create draft preview with matching sources
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = @(Get-ChildItem dist -File | ForEach-Object FullName)
+          if ($files.Count -ne 3) { throw 'Expected two archives and a checksum file.' }
+          gh release create "$env:GITHUB_REF_NAME" @files --repo "$env:GITHUB_REPOSITORY" --draft --prerelease --verify-tag --generate-notes

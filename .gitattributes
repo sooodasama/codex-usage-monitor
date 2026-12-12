@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.woff2 binary
+*.png binary
+*.gif binary
+*.gz binary
+*.zip binary
+*.exe binary
+*.dll binary
+plugins/codex-usage-monitor/vendor/** -text linguist-vendored

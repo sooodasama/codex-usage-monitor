@@ -1,0 +1,78 @@
+.cx-settings {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
+  color: var(--text-secondary);
+  font-size: var(--fs-md);
+  line-height: 1.65;
+}
+.cx-settings summary {
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.cx-settings p {
+  margin: var(--space-3) 0;
+}
+.cx-settings textarea {
+  width: 100%;
+  height: 118px;
+  display: block;
+  resize: vertical;
+  padding: var(--space-3);
+  background: var(--surface-muted-fill);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+}
+.cx-settings label,
+.cx-settings button {
+  cursor: pointer;
+}
+.cx-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.cx-buttons button {
+  padding: 5px 10px;
+  background: var(--surface-secondary-fill);
+  color: var(--text-primary);
+  border: 0;
+  border-radius: var(--radius-xs);
+}
+.cx-buttons button:hover {
+  background: var(--surface-active);
+}
+
+.cx-session-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.cx-session-tools input {
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  min-width: 50px;
+  flex: 1;
+}
+.cx-sessions [role='status'],
+.cx-rows span {
+  color: var(--muted-foreground);
+  font-size: var(--fs-sm);
+}
+.cx-rows > div {
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.cx-rows > div > div {
+  font-size: var(--fs-md);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}

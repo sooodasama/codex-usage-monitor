@@ -1,0 +1,51 @@
+html.capsule,
+html.capsule body {
+  background: var(--caption-bg, #1c1c1d);
+}
+html.capsule .wm-capsule-host {
+  position: fixed !important;
+  left: auto !important;
+  right: 0 !important;
+  top: 0 !important;
+  margin: 0 !important;
+  width: max-content;
+  font-family: 'Codex Monitor Sans', system-ui, 'Microsoft YaHei UI', sans-serif;
+}
+html.capsule .wm-portal-host,
+html.portal .wm-capsule-host {
+  display: none !important;
+}
+html.portal,
+html.portal body {
+  background: var(--modern-canvas-bg);
+}
+/* Each portal has its own viewport, so the native form owns just the outer rectangle. */
+:host(.wm-portal-host) :is(.wm-popover-panel, .wm-hover-tip, .wm-multi-panel) {
+  top: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  width: 100vw !important;
+  max-width: none !important;
+  max-height: 100dvh !important;
+  box-shadow: none;
+}
+:host(.wm-portal-host) .wm-popover-panel {
+  height: 100dvh !important;
+}
+:host(.wm-portal-host) .wm-hover-tip {
+  max-height: none !important;
+}
+:host(.wm-portal-host) .wm-multi-panel {
+  max-height: 680px !important;
+}
+#cx-warning {
+  position: fixed;
+  z-index: 2147483647;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 6px 9px;
+  background: var(--surface-panel);
+  color: var(--error);
+  font-size: var(--fs-md);
+}

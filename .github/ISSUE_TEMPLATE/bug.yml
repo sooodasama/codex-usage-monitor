@@ -1,0 +1,32 @@
+name: Bug report / 问题反馈
+description: Report an issue with the monitor / 反馈监控插件问题
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use invented data. Remove account names, paths, titles and message contents. Never attach your Codex home, logs or databases.
+        请使用模拟数据，隐去账号、路径、对话标题和正文。请勿上传 Codex 数据目录、日志或数据库。
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected surface / 出现问题的位置
+      options:
+        - Installer / 安装
+        - Chat tab / 右侧标签
+        - Overlay / 浮窗
+        - Embedded title bar / 内嵌标题栏
+        - Metrics / 统计数据
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Monitor, Windows, desktop app and Node versions / 插件、系统、客户端与 Node 版本
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps, expected and actual behavior / 复现步骤、预期和实际结果
+    validations:
+      required: true

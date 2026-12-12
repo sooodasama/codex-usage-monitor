@@ -1,0 +1,28 @@
+{
+  "name": "codex-usage-monitor",
+  "version": "0.4.1",
+  "description": "Unofficial Windows monitor for local Codex usage, speed, context and estimated API costs.",
+  "author": {
+    "name": "Codex Usage Monitor contributors"
+  },
+  "license": "GPL-3.0-only",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Codex Usage & Speed Monitor",
+        "shortDescription": "用量、速度、上下文与费用估算",
+        "longDescription": "独立社区项目。读取本机 Codex 用量，支持右侧标签页。Windows 发行包另含浮窗与可选内嵌标题栏。",
+        "developerName": "Codex Usage Monitor contributors",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Read"
+        ],
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg",
+        "brandColor": "#1E87DE"
+      }
+    }
+  }
+}

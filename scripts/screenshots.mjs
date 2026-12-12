@@ -1,3 +1,4 @@
+import { capturePreview } from './preview.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -19,12 +20,19 @@ db.exec(
   'CREATE TABLE threads(id TEXT,rollout_path TEXT,title TEXT,cwd TEXT,originator TEXT,agent_role TEXT,creator_account_id TEXT,archived INT,recency_at_ms INTEGER,updated_at_ms INTEGER,model TEXT);CREATE TABLE thread_spawn_edges(parent_thread_id TEXT,child_thread_id TEXT)'
 );
 const now = Date.now(),
-  t0 = now - 40000;
+  t0 = now - 48000;
 const [a, b, c] = ['1', '2', '3'].map((x) => x.repeat(8) + '-1111-4111-8111-' + x.repeat(12));
 for (const [tid, n, ago, role, model] of [
-  [a, 3, 0, null, 'gpt-6.3-astra'],
-  [b, 2, 150, 'worker', 'gpt-5.4'],
+  [a, 7, 0, null, 'gpt-6.3-astra'],
+  [b, 6, 150, 'worker', 'gpt-5.4'],
   [c, 1, 106 * 86400000, null, 'gpt-6.2-sol'],
+  ...[5, 14, 8, 4, 10, 2].map((count, i) => [
+    String(i + 4).repeat(8) + '-1111-4111-8111-' + String(i + 4).repeat(12),
+    count,
+    (i + 1) * 86400000,
+    null,
+    i % 2 ? 'gpt-5.4' : 'gpt-6.3-astra',
+  ]),
 ]) {
   const file = path.join(dir, 'sessions', tid + '.jsonl');
   let out = '';
@@ -48,15 +56,16 @@ for (const [tid, n, ago, role, model] of [
       completed_at_ms: t0 + off + 1500 - ago,
       item: { type: 'Reasoning' },
     });
+    const output = (tid === b ? 520 : 320) + (i === n - 1 ? 0 : [55, -65, 90, -30, 160][i % 5]);
     add(off + 4000, 'token_usage_record', {
       response_id: 'r' + i,
       model,
       usage: {
         input_tokens: 20000,
         cached_input_tokens: 16000,
-        output_tokens: tid === b ? 520 : 320,
+        output_tokens: output,
         reasoning_output_tokens: 100,
-        total_tokens: tid === b ? 20520 : 20320,
+        total_tokens: 20000 + output,
       },
     });
     add(off + 4000, 'event_msg', {
@@ -65,8 +74,8 @@ for (const [tid, n, ago, role, model] of [
         last_token_usage: {
           input_tokens: 20000,
           cached_input_tokens: 16000,
-          output_tokens: tid === b ? 520 : 320,
-          total_tokens: tid === b ? 20520 : 20320,
+          output_tokens: output,
+          total_tokens: 20000 + output,
         },
       },
       rate_limits: {
@@ -107,7 +116,8 @@ for (const [tid, n, ago, role, model] of [
   db.prepare("INSERT INTO threads VALUES(?,?,?,'atlas','Codex Desktop',?,'owner',0,?,?,?)").run(
     tid,
     file,
-    ['', 'Atlas · UI review', 'Atlas · Tests', 'Atlas · Docs'][Number(tid[0])],
+    ['', 'Atlas · UI review', 'Atlas · Tests', 'Atlas · Docs'][Number(tid[0])] ||
+      'Atlas · Layout ' + tid[0],
     role,
     t0 - ago,
     t0 - ago,
@@ -163,7 +173,7 @@ async function load(mode) {
     window.__localTest = window.runTest;
   }, mode);
   await p.goto(pathToFileURL(path.join(src, 'panel.html')).href);
-  await p.waitForFunction(() => window.monitorData?.()?.activeConversation?.stepCount === 3);
+  await p.waitForFunction(() => window.monitorData?.()?.activeConversation?.stepCount === 7);
   return p;
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -191,6 +201,20 @@ try {
       .screenshot({ path: path.join(images, 'context-' + key + '.png') });
     await panel.screenshot({ path: path.join(images, 'overview-' + key + '.png') });
     await cap.screenshot({ path: path.join(images, 'bar-' + key + '.png') });
+    await capturePreview(browser, src, images, key, m.snapshot(new URLSearchParams(), a, false));
+    for (const tab of ['consumption', 'steps', 'settings']) {
+      await view(tab);
+      if (tab === 'consumption') {
+        await panel
+          .getByText(key === 'zh' ? '7天' : '7d', { exact: true })
+          .filter({ visible: true })
+          .first()
+          .click();
+        await panel.mouse.move(0, 0);
+        await wait(650);
+      }
+      await panel.screenshot({ path: path.join(images, tab + '-' + key + '.png') });
+    }
     demoVersion = true;
     await refresh({ language });
     await view('settings');

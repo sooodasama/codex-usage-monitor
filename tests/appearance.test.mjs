@@ -145,6 +145,9 @@ try {
       assert.equal(box.height, 28);
       assert(Math.abs(box.y - (embedded ? 4 : 0)) < 1);
       assert(Math.abs(1200 - box.x - box.width - (embedded ? 141 : 0)) <= 1);
+      // Headless Chromium 145 throttles frames in a 28px-high window on Windows.
+      // Keep the native geometry check above, then give the animation clock a full viewport.
+      if (!embedded) await p.setViewportSize({ width: 1200, height: 600 });
       const multi = host.locator('.wm-multi-btn');
       const fill = () => multi.evaluate((b) => getComputedStyle(b).backgroundColor);
       const transparent = 'rgba(0, 0, 0, 0)';

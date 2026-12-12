@@ -7,9 +7,8 @@ Track generation speed, time to first token, context use and quota snapshots in 
 **English** · [简体中文](README.zh-CN.md) · [Install guide](docs/installation.md) · [All releases](https://github.com/sooodasama/codex-usage-monitor/releases)
 
 <p align="center">
-  <img src="docs/images/bar-en.png" alt="Title bar readings" width="320" /><br />
-  <img src="docs/images/motion.gif" alt="Hover previews for output speed and time to first token" width="540" /><br />
-  <sub>The monitor is shown with sample session data.</sub>
+  <img src="docs/images/placement-en.png" alt="Title bar metrics and the Live panel in the upper right of a Codex new chat" width="100%" /><br />
+  <sub>Experimental title bar mode. The window recreates the Codex new chat screen. The monitor uses sample session data.</sub>
 </p>
 
 [Features](#features) · [Screenshots](#screenshots) · [Compatibility](#compatibility) · [Installation](#installation) · [Usage and updates](#usage-and-updates) · [Development](#development)
@@ -22,6 +21,12 @@ Track generation speed, time to first token, context use and quota snapshots in 
 - **Customize the display.** Reorder title bar metrics, change layouts, fonts and colors, back up settings, and search local sessions by title or model.
 
 ## Screenshots
+
+<p align="center">
+  <img src="docs/images/bar-en.png" alt="Title bar readings" width="320" /><br />
+  <img src="docs/images/motion.gif" alt="Hover previews for output speed and time to first token" width="540" /><br />
+  <sub>The monitor is shown with sample session data.</sub>
+</p>
 
 All four tabs show sample sessions. Select an image to open it at full size.
 

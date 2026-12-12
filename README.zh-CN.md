@@ -7,9 +7,8 @@
 [English](README.md) · **简体中文** · [安装指南](docs/installation.md) · [所有版本](https://github.com/sooodasama/codex-usage-monitor/releases)
 
 <p align="center">
-  <img src="docs/images/bar-zh.png" alt="标题栏指标" width="320" /><br />
-  <img src="docs/images/motion.gif" alt="悬停查看输出速度和首字延迟的变化" width="540" /><br />
-  <sub>图中为插件实际渲染的指标条和悬停卡片，数据来自示例会话。</sub>
+  <img src="docs/images/placement-zh.png" alt="Codex 新对话页右上角的标题栏指标和展开的实时监控面板" width="100%" /><br />
+  <sub>内嵌标题栏（实验性） · 窗口按 Codex 新对话页还原，插件使用示例会话数据。</sub>
 </p>
 
 [功能](#功能) · [截图](#截图) · [支持范围](#支持范围) · [安装](#安装) · [使用与更新](#使用与更新) · [开发](#开发)
@@ -22,6 +21,12 @@
 - **自定义显示**　调整标题栏指标顺序、布局、字号和主题色，备份设置，或按标题和模型搜索本机会话。
 
 ## 截图
+
+<p align="center">
+  <img src="docs/images/bar-zh.png" alt="标题栏指标" width="320" /><br />
+  <img src="docs/images/motion.gif" alt="悬停查看输出速度和首字延迟的变化" width="540" /><br />
+  <sub>图中为插件实际渲染的指标条和悬停卡片，数据来自示例会话。</sub>
+</p>
 
 以下四个页签均使用示例会话，点击图片可查看大图。
 

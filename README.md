@@ -1,29 +1,18 @@
-<div align="center">
-
-<img src="plugins/codex-usage-monitor/assets/icon.svg" alt="" width="84" />
-
 # Codex Usage & Speed Monitor
 
-See response speed, time to first token, context use and quota snapshots in Codex for Windows.
+Track generation speed, time to first token, context use and quota snapshots in Codex for Windows.
 
-[![Preview](https://img.shields.io/badge/preview-v0.4.1-2A5E76?style=flat-square)](https://github.com/sooodasama/codex-usage-monitor/releases/tag/v0.4.1)
-[![Downloads](https://img.shields.io/github/downloads/sooodasama/codex-usage-monitor/total?style=flat-square&color=0ea5e9)](https://github.com/sooodasama/codex-usage-monitor/releases)
-[![Stars](https://img.shields.io/github/stars/sooodasama/codex-usage-monitor?style=flat-square&color=f59e0b)](https://github.com/sooodasama/codex-usage-monitor/stargazers)
-[![Windows checks](https://img.shields.io/github/actions/workflow/status/sooodasama/codex-usage-monitor/ci.yml?branch=main&label=checks&style=flat-square)](https://github.com/sooodasama/codex-usage-monitor/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-GPLv3-3b82f6?style=flat-square)](LICENSE)
-[![Windows x64](https://img.shields.io/badge/Windows-x64-6366f1?style=flat-square)](docs/installation.md)
+**[Download Windows x64 ZIP](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/codex-usage-monitor-0.4.1-win-x64.zip)** · [Release v0.4.1 · Preview](https://github.com/sooodasama/codex-usage-monitor/releases/tag/v0.4.1) · [SHA-256](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/SHA256SUMS.txt)
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [Install guide](docs/installation.md) · [All releases](https://github.com/sooodasama/codex-usage-monitor/releases)
+
+<p align="center">
+  <img src="docs/images/bar-en.png" alt="Title bar readings" width="320" /><br />
+  <img src="docs/images/motion.gif" alt="Hover previews for output speed and time to first token" width="540" /><br />
+  <sub>The monitor is shown with sample session data.</sub>
+</p>
 
 [Features](#features) · [Screenshots](#screenshots) · [Compatibility](#compatibility) · [Installation](#installation) · [Usage and updates](#usage-and-updates) · [Development](#development)
-
-<img src="docs/images/preview-en.png" alt="Embedded title bar with the live monitor open in a sample window" width="100%" />
-
-**[Download Windows x64 ZIP](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/codex-usage-monitor-0.4.1-win-x64.zip)** · [Release notes](https://github.com/sooodasama/codex-usage-monitor/releases/tag/v0.4.1) · [SHA-256](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/SHA256SUMS.txt)
-
-</div>
-
----
 
 ## Features
 
@@ -34,12 +23,7 @@ See response speed, time to first token, context use and quota snapshots in Code
 
 ## Screenshots
 
-The preview runs the embedded plugin in a mock window. All screenshots and animations use synthetic sessions.
-
-<p align="center">
-  <img src="docs/images/bar-en.png" alt="Title bar readings" width="320" /><br />
-  <img src="docs/images/motion.gif" alt="Moving the pointer from speed to first-token latency" width="540" />
-</p>
+All four tabs show sample sessions. Select an image to open it at full size.
 
 <table>
   <tr>

@@ -1,29 +1,18 @@
-<div align="center">
-
-<img src="plugins/codex-usage-monitor/assets/icon.svg" alt="" width="84" />
-
 # Codex Usage & Speed Monitor
 
-在 Windows 版 Codex 里查看生成速度、首字延迟、上下文占用和剩余额度。
+在 Windows 版 Codex 中查看生成速度、首字延迟、上下文占用和额度。
 
-[![Preview](https://img.shields.io/badge/preview-v0.4.1-2A5E76?style=flat-square)](https://github.com/sooodasama/codex-usage-monitor/releases/tag/v0.4.1)
-[![Downloads](https://img.shields.io/github/downloads/sooodasama/codex-usage-monitor/total?style=flat-square&color=0ea5e9)](https://github.com/sooodasama/codex-usage-monitor/releases)
-[![Stars](https://img.shields.io/github/stars/sooodasama/codex-usage-monitor?style=flat-square&color=f59e0b)](https://github.com/sooodasama/codex-usage-monitor/stargazers)
-[![Windows checks](https://img.shields.io/github/actions/workflow/status/sooodasama/codex-usage-monitor/ci.yml?branch=main&label=checks&style=flat-square)](https://github.com/sooodasama/codex-usage-monitor/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-GPLv3-3b82f6?style=flat-square)](LICENSE)
-[![Windows x64](https://img.shields.io/badge/Windows-x64-6366f1?style=flat-square)](docs/installation.md)
+**[下载 Windows x64 完整包](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/codex-usage-monitor-0.4.1-win-x64.zip)** · [Release v0.4.1 · 预览版](https://github.com/sooodasama/codex-usage-monitor/releases/tag/v0.4.1) · [SHA-256](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/SHA256SUMS.txt)
 
-[English](README.md) · **简体中文**
+[English](README.md) · **简体中文** · [安装指南](docs/installation.md) · [所有版本](https://github.com/sooodasama/codex-usage-monitor/releases)
+
+<p align="center">
+  <img src="docs/images/bar-zh.png" alt="标题栏指标" width="320" /><br />
+  <img src="docs/images/motion.gif" alt="悬停查看输出速度和首字延迟的变化" width="540" /><br />
+  <sub>图中为插件实际渲染的指标条和悬停卡片，数据来自示例会话。</sub>
+</p>
 
 [功能](#功能) · [截图](#截图) · [支持范围](#支持范围) · [安装](#安装) · [使用与更新](#使用与更新) · [开发](#开发)
-
-<img src="docs/images/preview-zh.png" alt="示例窗口右上角的内嵌指标与展开的实时监控面板" width="100%" />
-
-**[下载 Windows x64 安装包](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/codex-usage-monitor-0.4.1-win-x64.zip)** · [版本说明](https://github.com/sooodasama/codex-usage-monitor/releases/tag/v0.4.1) · [SHA-256](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/SHA256SUMS.txt)
-
-</div>
-
----
 
 ## 功能
 
@@ -34,12 +23,7 @@
 
 ## 截图
 
-预览图在模拟窗口中运行插件。所有截图和动图均使用示例会话。
-
-<p align="center">
-  <img src="docs/images/bar-zh.png" alt="标题栏指标" width="320" /><br />
-  <img src="docs/images/motion.gif" alt="悬停从输出速度切换到首字延迟" width="540" />
-</p>
+以下四个页签均使用示例会话，点击图片可查看大图。
 
 <table>
   <tr>

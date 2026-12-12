@@ -1,4 +1,3 @@
-import { capturePreview } from './preview.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -113,19 +112,11 @@ for (const [tid, n, ago, role, model] of [
       time_to_first_token_ms: 1000,
     });
   fs.writeFileSync(file, out);
-  db.prepare("INSERT INTO threads VALUES(?,?,?,'atlas','Codex Desktop',?,'owner',0,?,?,?)").run(
-    tid,
-    file,
-    ['', 'Atlas · UI review', 'Atlas · Tests', 'Atlas · Docs'][Number(tid[0])] ||
-      'Atlas · Layout ' + tid[0],
-    role,
-    t0 - ago,
-    t0 - ago,
-    model
-  );
+  db.prepare(
+    "INSERT INTO threads VALUES(?,?,?,'codex-usage-monitor','Codex Desktop',?,'owner',0,?,?,?)"
+  ).run(tid, file, 'Demo ' + tid[0], role, t0 - ago, t0 - ago, model);
 }
 db.prepare('INSERT INTO thread_spawn_edges VALUES(?,?)').run(a, b);
-db.close();
 fs.writeFileSync(
   path.join(dir, 'fx_rates_cache.json'),
   JSON.stringify({
@@ -192,8 +183,12 @@ try {
     await wait(500);
   };
   for (const language of ['zh-CN', 'en-US']) {
-    await refresh({ language });
     const key = language.slice(0, 2);
+    db.prepare('UPDATE threads SET title = ? || substr(id, 1, 1)').run(
+      key === 'zh' ? '示例会话 ' : 'Demo chat '
+    );
+    m.refresh(true);
+    await refresh({ language });
     await view('overview');
     await panel
       .locator('.wm-popover-panel .ctx-panel:visible')
@@ -201,9 +196,17 @@ try {
       .screenshot({ path: path.join(images, 'context-' + key + '.png') });
     await panel.screenshot({ path: path.join(images, 'overview-' + key + '.png') });
     await cap.screenshot({ path: path.join(images, 'bar-' + key + '.png') });
-    await capturePreview(browser, src, images, key, m.snapshot(new URLSearchParams(), a, false));
     for (const tab of ['consumption', 'steps', 'settings']) {
       await view(tab);
+      if (tab === 'settings') {
+        await panel
+          .getByText(key === 'zh' ? '结构' : 'Structure', { exact: true })
+          .filter({ visible: true })
+          .first()
+          .click();
+        await panel.mouse.move(0, 0);
+        await wait(360);
+      }
       if (tab === 'consumption') {
         await panel
           .getByText(key === 'zh' ? '7天' : '7d', { exact: true })
@@ -218,6 +221,12 @@ try {
     demoVersion = true;
     await refresh({ language });
     await view('settings');
+    await panel
+      .getByText(key === 'zh' ? '常规' : 'General', { exact: true })
+      .filter({ visible: true })
+      .first()
+      .click();
+    await panel.mouse.move(0, 0);
     const update = panel.locator('.wm-popover-panel .cloud-actions-row:visible').first();
     await update.scrollIntoViewIfNeeded();
     await wait(250);
@@ -257,6 +266,7 @@ try {
   if (errors.length) throw Error(errors.join('\n'));
 } finally {
   m.close();
+  db.close();
   await browser.close();
   fs.rmSync(dir, { recursive: true, force: true });
 }

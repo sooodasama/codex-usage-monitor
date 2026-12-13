@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2 — 2026-12-13 · First stable Windows release
+
+- Windows x64 packages now use the stable update channel. Checks skip prereleases. New installations default to notifications with manual installation.
+- **From the v0.4.1 preview**, [install the stable ZIP manually once](docs/installation.md#from-preview). The previous updater rejects packages from another channel. Managed installation preserves preferences.
+- The Windows host can run diagnostics in a disposable profile alongside a running monitor. The optional embedded title bar remains experimental and Windows binaries are unsigned.
+
 ## 0.4.1 — 2026-12-13 · Update preview
 
 - Restored the upstream version card, indicators and three update modes. Replaced the hard-coded upstream version with the running Codex plugin version.

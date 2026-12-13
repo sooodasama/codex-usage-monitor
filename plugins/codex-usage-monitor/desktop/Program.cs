@@ -90,12 +90,18 @@ static partial class Program
             return;
         }
         if (Array.IndexOf(args, "--launch") >= 0) { if (LaunchDesktop()) return; args = new[] { "--follow" }; }
-        using var mutex = new Mutex(true, @"Local\CodexUsageMonitor.v1", out bool acquired);
-        using var signal = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\CodexUsageMonitor.Open.v1");
-        using var stop = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\CodexUsageMonitor.Stop.v1");
-        if (!acquired) { if (Array.IndexOf(args, "--verify") >= 0) { Environment.ExitCode = 2; return; } if (Array.IndexOf(args, "--stop") >= 0) stop.Set(); else if (Array.IndexOf(args, "--follow") < 0) signal.Set(); return; }
+        verify = Array.IndexOf(args, "--verify") >= 0;
+        // A diagnostic run with a disposable WebView profile must not signal the user's running monitor.
+        bool isolated = verify && !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("CUM_DESKTOP_DATA"))
+            && !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("CUM_DATA_DIR"))
+            && !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("CODEX_HOME"));
+        using var mutex = new Mutex(true, isolated ? null : @"Local\CodexUsageMonitor.v1", out bool acquired);
+        using var signal = new EventWaitHandle(false, EventResetMode.AutoReset, isolated ? null : @"Local\CodexUsageMonitor.Open.v1");
+        using var stop = new EventWaitHandle(false, EventResetMode.AutoReset, isolated ? null : @"Local\CodexUsageMonitor.Stop.v1");
+        if (!acquired) { if (verify) { Environment.ExitCode = 2; return; } if (Array.IndexOf(args, "--stop") >= 0) stop.Set(); else if (Array.IndexOf(args, "--follow") < 0) signal.Set(); return; }
         if (Array.IndexOf(args, "--stop") >= 0) return;
-        verify = Array.IndexOf(args, "--verify") >= 0; follow = Array.IndexOf(args, "--follow") >= 0; started = Now;
+        if (verify) Environment.ExitCode = 1;
+        follow = Array.IndexOf(args, "--follow") >= 0; started = Now;
         try
         {
             Log("Starting pid=" + Environment.ProcessId + " version=" + Application.ProductVersion);
@@ -115,7 +121,7 @@ static partial class Program
                 try { File.Delete(Path.Combine(data, "anchor.txt")); } catch (IOException) { }
             });
             menu.Items.Add("退出监控", null, (_, _) => Application.ExitThread());
-            tray = new NotifyIcon { Text = "Codex Usage & Speed Monitor", Icon = SystemIcons.Information, Visible = true, ContextMenuStrip = menu };
+            tray = new NotifyIcon { Text = "Codex Usage & Speed Monitor", Icon = SystemIcons.Information, Visible = !verify, ContextMenuStrip = menu };
             tray.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) Open(true); };
             Application.ThreadException += (_, e) => Log("Thread error " + e.Exception.GetType().Name);
             tick.Tick += (_, _) =>

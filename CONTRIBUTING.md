@@ -47,5 +47,8 @@ Record the exact revision, version, upstream subdirectory and file hashes in `ve
 1. Update the plugin version in `plugin.json` and `.codex-plugin/plugin.json` under the plugin root. Update both READMEs, example filenames, notices, changelog and metric definitions as needed.
 2. Start from a clean checkout. Verify both archives, directory contents, license files, synthetic assets, installation and uninstall. Review the files Git will publish, including history, separately from ZIP checks.
 3. A matching `vX.Y.Z` tag triggers the Windows checks and prepares a **draft prerelease** with the two ZIPs and checksums. The release job needs repository contents write access. Review it manually before publication. No signing key is configured.
+4. For a stable release, confirm `preview: false` and the expected repository in `assets/channel.json` inside **both** archives. Verify the checksums against the uploaded assets. Clear the draft’s pre-release flag and select Latest only when the stable package is ready. Keep older preview tags and assets intact.
+
+For a native smoke test alongside an active monitor, point `CODEX_HOME` at an isolated fixture with synthetic sessions. Set `CUM_DATA_DIR` and `CUM_DESKTOP_DATA` to separate disposable directories. Run the installed `CodexMonitor.exe --verify`, wait for exit code 0 and check for `Verify PASS` in the test profile’s `desktop.log`. The diagnostic run uses independent process signals when all three variables are set.
 
 Contributions are distributed under the project's [GPL-3.0-only](LICENSE) terms. Preserve upstream notices. For sensitive issues use [private reporting](SECURITY.md).

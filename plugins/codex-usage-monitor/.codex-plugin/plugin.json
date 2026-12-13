@@ -1,6 +1,6 @@
 {
   "name": "codex-usage-monitor",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Unofficial Windows monitor for local Codex usage, speed, context and estimated API costs.",
   "author": {
     "name": "Codex Usage Monitor contributors"

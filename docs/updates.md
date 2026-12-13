@@ -2,9 +2,11 @@
 
 [中文首页](../README.zh-CN.md) · [English](../README.md) · [Installation](installation.md) · [Security](../SECURITY.md)
 
-Open **Control Center → General → Version updates**. The screenshot uses a simulated 0.4.2 release to demonstrate the prompt. It does not indicate that this version has been published.
+Open **Control Center → General → Version updates**. The screenshot uses a simulated 0.4.3 release to demonstrate the prompt. It does not indicate that this version has been published.
 
 <img src="images/updates-zh.png" width="520" alt="控制中心中的三个更新选项、当前版本和模拟的新版本提示">
+
+**v0.4.2 正式版**只检查后续正式版。从 v0.4.1 预览版切换时请按[迁移步骤](installation.md#from-preview)手动安装一次。旧版安装器会拒绝渠道不一致的更新包，重复点击升级也无法切换渠道。
 
 ## 三种更新方式
 
@@ -25,7 +27,7 @@ Open **Control Center → General → Version updates**. The screenshot uses a s
 
 The ZIPs produced by GitHub Actions embed the building repository in `assets/channel.json`. A plain checkout starts unbound. For a local distributor build set `CUM_RELEASE_REPOSITORY` to your trusted public `owner/repository` before packaging. Keep the main branch's price table at `plugins/codex-usage-monitor/assets/prices.json`. The updater never contacts the Antigravity repository.
 
-The client reads up to 30 entries from the [GitHub Releases API](https://docs.github.com/en/rest/releases/releases#list-releases). It selects a higher numeric `vX.Y.Z` tag with a complete Windows x64 ZIP and `SHA256SUMS.txt`. Drafts are ignored. Preview builds accept public prereleases. Set `preview` to `false` before building a stable channel. Moving to another repository or channel requires explicit reinstallation.
+The client reads up to 30 entries from the [GitHub Releases API](https://docs.github.com/en/rest/releases/releases#list-releases). It selects a higher numeric `vX.Y.Z` tag with a complete Windows x64 ZIP and `SHA256SUMS.txt`. Drafts are ignored. The v0.4.2 stable build sets `preview` to `false` and ignores prereleases. Preview builds also consider public prereleases. The installer requires matching channels. To move from v0.4.1 preview to stable, [install the new ZIP manually once](installation.md#from-preview).
 
 The installed helper checks the release checksum, the GitHub asset digest when available, archive bounds, identity, channel, version and current marketplace owner. The existing local installer switches registration and attempts to restore the previous marketplace if registration fails. This protects the installation step. It cannot detect all runtime regressions after a successful install. Keep a known-good ZIP for manual recovery.
 

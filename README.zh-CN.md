@@ -2,7 +2,7 @@
 
 在 Windows 版 Codex 中查看生成速度、首字延迟、上下文占用和额度。
 
-**[下载 Windows x64 完整包](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/codex-usage-monitor-0.4.1-win-x64.zip)** · [Release v0.4.1 · 预览版](https://github.com/sooodasama/codex-usage-monitor/releases/tag/v0.4.1) · [SHA-256](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/SHA256SUMS.txt)
+**[下载 Windows x64 完整包](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.2/codex-usage-monitor-0.4.2-win-x64.zip)** · [Release v0.4.2 · 正式版](https://github.com/sooodasama/codex-usage-monitor/releases/tag/v0.4.2) · [SHA-256](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.2/SHA256SUMS.txt)
 
 [English](README.md) · **简体中文** · [安装指南](docs/installation.md) · [所有版本](https://github.com/sooodasama/codex-usage-monitor/releases)
 
@@ -55,20 +55,22 @@
 
 ### Windows 完整包
 
+**从 v0.4.1 预览版升级**时，请手动安装一次正式版完整包。旧版能发现新版，但无法在插件内跨渠道安装。[查看迁移步骤](docs/installation.md#from-preview)
+
 1. 准备好带插件 CLI 的商店版客户端、Node.js 24 或更新版本、.NET 10 桌面运行时（x64）和 WebView2。见[环境检查](docs/installation.md)。
-2. 下载 [codex-usage-monitor-0.4.1-win-x64.zip](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/codex-usage-monitor-0.4.1-win-x64.zip) 和 [SHA256SUMS.txt](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/SHA256SUMS.txt)，核对 SHA-256 后完整解压。预览版程序尚未签名。
+2. 下载 [codex-usage-monitor-0.4.2-win-x64.zip](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.2/codex-usage-monitor-0.4.2-win-x64.zip) 和 [SHA256SUMS.txt](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.2/SHA256SUMS.txt)，核对 SHA-256 后完整解压。Windows 程序尚未签名。
 3. 双击 `Install.cmd`，选 **1** 安装浮窗和右侧标签页，选 **2** 额外创建内嵌启动快捷方式。重启客户端，打开有本地记录的聊天。
 
 内嵌模式通过私有调试管道访问客户端页面，在标题栏挂载组件。它保留原客户端安装文件，但可能受客户端升级影响。启用前请阅读[安全说明](SECURITY.md)。卸载时退出客户端并运行 `Uninstall.cmd`。
 
 ### 仅安装右侧标签页
 
-下载[对应版本源码包](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/codex-usage-monitor-0.4.1-source.zip) 或克隆本仓库，按[标签页安装步骤](docs/installation.md#tab-only)注册本地插件。源码包不含 Windows 桌面程序。仅使用标签页无需安装 npm 依赖。
+下载[对应版本源码包](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.2/codex-usage-monitor-0.4.2-source.zip) 或克隆本仓库，按[标签页安装步骤](docs/installation.md#tab-only)注册本地插件。源码包不含 Windows 桌面程序。仅使用标签页无需安装 npm 依赖。
 
 ## 使用与更新
 
 - 点击速度、延迟或上下文打开完整面板。右键刷新，按 Esc 收起。浮窗支持中键定位，按住 Ctrl 滚动鼠标滚轮可以微调位置。
-- 在「控制中心 → 常规」选择手动、自动或关闭更新。默认只提醒。通过安装器安装的版本可以原地升级，完全退出客户端后重新启动生效。价格表可以单独更新。见[更新指南](docs/updates.md)。
+- 在「控制中心 → 常规」选择手动、自动或关闭更新。正式版只检查正式更新，默认只提醒。通过安装器安装的版本可以原地升级，完全退出客户端后重新启动生效。价格表可以单独更新。见[更新指南](docs/updates.md)。
 - 速度取最近一次可计算的请求。上下文总量取自本机日志，分类为估算值。费用按参考价表计算，实际扣费以账单为准。见[指标口径](docs/metrics.md)。
 
 监控数据取自本机。发行版的版本检查和价格更新会访问 GitHub。选用 USD 可停止汇率请求。请避免在公开反馈中附上真实会话、导出报表或私人路径。

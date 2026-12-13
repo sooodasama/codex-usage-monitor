@@ -11,14 +11,14 @@
 | [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) x64 | `dotnet --list-runtimes` contains `Microsoft.WindowsDesktop.App 10.` |
 | [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) | Checked by the installer |
 
-Local preview checks used Store package 26.1209.2770.0, CLI 0.177.1 and Node 24.20.0. The desktop DOM, saved route and SQLite schema can change between releases. The dashboard is designed for dark windows.
+Local checks used Store package 26.1209.2770.0, CLI 0.177.1 and Node 24.20.0. The desktop DOM, saved route and SQLite schema can change between releases. The dashboard is designed for dark windows.
 
 请下载 Windows 完整包及同一版本的 `SHA256SUMS.txt`，从下载目录运行以下命令，逐字核对对应行。校验和只用于核对文件，请同时确认下载来源可信。安装程序没有代码签名。
 
 Check the hash against the matching release entry before extracting. The executable is unsigned. Use a trusted source and review the scripts. Follow your system's script execution policy.
 
 ```powershell
-Get-FileHash .\codex-usage-monitor-0.4.1-win-x64.zip -Algorithm SHA256
+Get-FileHash .\codex-usage-monitor-0.4.2-win-x64.zip -Algorithm SHA256
 ```
 
 Extract the **whole** ZIP to a short local path. Double-click `Install.cmd` or run one install command below from the extracted root. The check command reports the current marketplace and validates prerequisites without registering the plugin.
@@ -39,6 +39,18 @@ For option **2**, read [the embedded-mode boundary](../SECURITY.md) and run this
 选 **2** 会在桌面和开始菜单创建 `ChatGPT - Codex Usage Monitor`。先保存工作，**完全退出**客户端，再从该快捷方式启动。若客户端还在运行，启动器可能只唤起已有窗口。下次从原入口打开即可恢复浮窗。选择内嵌模式时也保留浮窗作为回退。
 
 The installer stages a copy under `%LOCALAPPDATA%\CodexUsageMonitor\installed` and uses the bundled Codex CLI to register `local-codex-monitor`. Keep the extracted installer for removal or use a fresh copy of the same release. Pass `-NoLaunch` to defer starting the monitor. Installing does not close the desktop client.
+
+## From preview
+
+**v0.4.1 预览版 → v0.4.2 正式版**（Windows 完整包）
+
+1. 从 [v0.4.2](https://github.com/sooodasama/codex-usage-monitor/releases/tag/v0.4.2) 下载 Windows x64 完整包和校验清单，核对 SHA-256，解压到空目录。
+2. 保存工作，完全退出 Codex 和托盘中的监控程序。用原来的 Windows 账户和同一个 `CODEX_HOME` 双击运行新包的 `Install.cmd`，选择原来的模式。安装器会替换托管的旧版本并保留偏好，无需先卸载。
+3. 重新启动 Codex。使用内嵌标题栏时从专用快捷方式启动。在「控制中心 → 常规」核对版本号。此后只接收正式版更新，已有的更新偏好会保留。
+
+The v0.4.1 preview may offer v0.4.2 and then reject it because the channels differ. Download and verify the stable Windows ZIP, extract it to an empty directory, save your work and exit Codex and the tray monitor. Run `Install.cmd` from the new ZIP with the same account, `CODEX_HOME` and mode. Restart the client and check the version under **Controls → General**. This one-time manual installation keeps preferences. Future checks skip prereleases.
+
+仅通过源码注册标签页的用户请按[标签页安装说明](#tab-only)更新来源。For a source-only installation, update and register the source as described under [Tab only](#tab-only).
 
 ## Upgrade or change modes / 升级或切换模式
 

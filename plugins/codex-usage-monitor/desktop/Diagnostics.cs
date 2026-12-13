@@ -17,6 +17,20 @@ namespace CodexMonitor;
 
 static partial class Program
 {
+    static async Task<string> OpenPanelForCheck()
+    {
+        Send(panel, "mode", new { kind = "panel", view = "overview" });
+        // Initial telemetry can arrive before the lazy panel has mounted in a hidden WebView.
+        var deadline = Now + 5000;
+        string tabs;
+        do
+        {
+            await Task.Delay(100);
+            tabs = await panel.Web.CoreWebView2.ExecuteScriptAsync("window.localOverlay.portalShadow.querySelectorAll('.long-pill-nav .pill-tab').length");
+        } while (tabs != "4" && Now < deadline);
+        return tabs;
+    }
+
     static async Task Check()
     {
         var results = new List<string>();
@@ -25,8 +39,7 @@ static partial class Program
             await Task.Delay(200);
             if (lastReady != 0 && opened && await panel.Web.CoreWebView2.ExecuteScriptAsync("!!window.monitorData?.()?.activeConversation") == "true") break;
         }
-        Send(panel, "mode", new { kind = "panel", view = "overview" });
-        await Task.Delay(450);
+        var tabs = await OpenPanelForCheck();
         var measured = await cap.Web.CoreWebView2.ExecuteScriptAsync("getComputedStyle(window.localOverlay.capsuleShadow.querySelector('.wm-capsule-btn')).fontSize");
         results.Add("upstream capsule=" + measured);
         var localFont = await cap.Web.CoreWebView2.ExecuteScriptAsync("[...document.fonts].some(f=>f.family.includes('Codex Monitor Sans')&&f.status==='loaded')");
@@ -52,7 +65,6 @@ static partial class Program
    """);
         results.Add("reel/ring ms=" + motion);
         string c = await cap.Web.CoreWebView2.ExecuteScriptAsync("window.localOverlay.capsuleShadow.querySelectorAll('[data-metric]:not([hidden])').length");
-        string tabs = await panel.Web.CoreWebView2.ExecuteScriptAsync("window.localOverlay.portalShadow.querySelectorAll('.long-pill-nav .pill-tab').length");
         string count = await panel.Web.CoreWebView2.ExecuteScriptAsync("window.monitorData?.()?.codex?.available || 0");
         results.Add("visible slots=" + c + " tabs=" + tabs + " sources=" + count);
         bool ok = opened && int.TryParse(c, out int slots) && slots >= 1 && slots <= 5 && tabs == "4" && count != "0" && measured.Contains("12px") && localFont == "true";
@@ -77,13 +89,15 @@ static partial class Program
                 results.Add("checkpoint=" + checkpoint);
             }
         }
-        Send(panel, "mode", new { kind = "panel", view = "overview" });
-        await Task.Delay(400);
-        for (int i = 0; i < 4; i++)
+        ok &= (await OpenPanelForCheck()) == "4";
+        string[] views = { "overview", "consumption", "steps", "settings" };
+        for (int i = 0; i < views.Length; i++)
         {
             await panel.Web.CoreWebView2.ExecuteScriptAsync("window.localOverlay.portalShadow.querySelectorAll('.long-pill-nav .pill-tab')[" + i + "]?.click()");
             await Task.Delay(220);
-            results.Add(await panel.Web.CoreWebView2.ExecuteScriptAsync("window.monitorParts.uiStore.getState().activeView"));
+            var active = await panel.Web.CoreWebView2.ExecuteScriptAsync("window.monitorParts.uiStore.getState().activeView");
+            results.Add(active);
+            ok &= active == JsonSerializer.Serialize(views[i]);
             if (i == 1) results.Add("cost display=" + await panel.Web.CoreWebView2.ExecuteScriptAsync("""
     (()=>{
      const hero=window.localOverlay.portalShadow.querySelector('.wm-popover-panel .cons-hero-cost');

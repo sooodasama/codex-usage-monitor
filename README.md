@@ -2,7 +2,7 @@
 
 Track generation speed, time to first token, context use and quota snapshots in Codex for Windows.
 
-**[Download Windows x64 ZIP](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/codex-usage-monitor-0.4.1-win-x64.zip)** · [Release v0.4.1 · Preview](https://github.com/sooodasama/codex-usage-monitor/releases/tag/v0.4.1) · [SHA-256](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/SHA256SUMS.txt)
+**[Download Windows x64 ZIP](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.2/codex-usage-monitor-0.4.2-win-x64.zip)** · [Release v0.4.2 · Stable](https://github.com/sooodasama/codex-usage-monitor/releases/tag/v0.4.2) · [SHA-256](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.2/SHA256SUMS.txt)
 
 **English** · [简体中文](README.zh-CN.md) · [Install guide](docs/installation.md) · [All releases](https://github.com/sooodasama/codex-usage-monitor/releases)
 
@@ -43,7 +43,7 @@ All four tabs show sample sessions. Select an image to open it at full size.
 
 ## Compatibility
 
-The full package targets the Microsoft Store edition of Codex Desktop on Windows x64. The panel works best in dark windows. This preview does not include packages for macOS, Linux or the standalone CLI.
+The full package targets the Microsoft Store edition of Codex Desktop on Windows x64. The panel works best in dark windows. There are no packages for macOS, Linux or the standalone CLI.
 
 | Surface | How to open it | Which chat it follows |
 | --- | --- | --- |
@@ -55,21 +55,23 @@ The full package targets the Microsoft Store edition of Codex Desktop on Windows
 
 ### Windows package
 
+**Upgrading from the v0.4.1 preview?** Install the stable ZIP manually once. The preview updater can detect the release but cannot switch channels. [Migration steps](docs/installation.md#from-preview)
+
 1. Check the [requirements](docs/installation.md). You need the Store app with its plugin CLI, Node.js 24+, .NET 10 Desktop Runtime (x64) and WebView2.
-2. Download [codex-usage-monitor-0.4.1-win-x64.zip](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/codex-usage-monitor-0.4.1-win-x64.zip) and [SHA256SUMS.txt](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/SHA256SUMS.txt). Verify the hash and extract the entire ZIP. The preview binaries are unsigned.
+2. Download [codex-usage-monitor-0.4.2-win-x64.zip](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.2/codex-usage-monitor-0.4.2-win-x64.zip) and [SHA256SUMS.txt](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.2/SHA256SUMS.txt). Verify the hash and extract the entire ZIP. The Windows binaries are unsigned.
 3. Run `Install.cmd`. Choose **1** for the floating bar and chat tab or **2** to also create the embedded launcher. Restart the client and open a local chat.
 
 The experimental launcher uses a private debugging pipe to access the client page and mount the bar. It leaves the installed client files intact. Client updates can break this integration. Review [security](SECURITY.md) before enabling it. To remove the package, exit the client and run `Uninstall.cmd`.
 
 ### Chat tab only
 
-Download the [matching source ZIP](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.1/codex-usage-monitor-0.4.1-source.zip) or clone this repository and follow the [tab registration guide](docs/installation.md#tab-only). The source package omits the Windows host. The tab runs without an npm install.
+Download the [matching source ZIP](https://github.com/sooodasama/codex-usage-monitor/releases/download/v0.4.2/codex-usage-monitor-0.4.2-source.zip) or clone this repository and follow the [tab registration guide](docs/installation.md#tab-only). The source package omits the Windows host. The tab runs without an npm install.
 
 ## Usage and updates
 
 - Click speed, latency or context to open the panel. Right-click to refresh and press Esc to dismiss. Middle-click the floating bar to position it, or hold Ctrl and scroll to nudge it horizontally.
 - The default language is Simplified Chinese. Open **控制中心 → 常规** to switch languages. Some Codex-specific controls remain in Chinese.
-- Under **Controls → General**, choose manual, automatic or disabled updates. The default is a notification. Managed Windows upgrades take effect after a full client restart. Prices can be refreshed separately. See the [update guide](docs/updates.md).
+- Under **Controls → General**, choose manual, automatic or disabled updates. The default is a notification. The stable channel skips prereleases. Managed Windows upgrades take effect after a full client restart. Prices can be refreshed separately. See the [update guide](docs/updates.md).
 - Speed reflects the most recent measurable request. Context totals come from local logs. Category sizes and costs are estimates. See [how metrics are calculated](docs/metrics.md).
 
 The monitor reads local session records. Release builds contact GitHub for version checks and price updates. Select USD to skip exchange-rate requests. Keep session logs, exports and private paths out of public issues.

@@ -84,6 +84,20 @@ test('release selection uses numeric versions, channel and required attachments'
   assert.equal((await new GitHub(source, read).latest('1.0.0')).version, '1.0.0');
   assert.equal(validRepo('owner/../../host'), false);
 });
+test('stable distribution ignores a newer preview even when it is the only update', async () => {
+  const channel = JSON.parse(
+    fs.readFileSync(
+      new URL('../plugins/codex-usage-monitor/assets/channel.json', import.meta.url),
+      'utf8'
+    )
+  );
+  const feed = [fakeRelease('0.4.3', { prerelease: true }), fakeRelease('0.4.2')];
+  const reader = new GitHub({ ...channel, repository: source.repository }, async () =>
+    Buffer.from(JSON.stringify(feed))
+  );
+  assert.deepEqual(await reader.latest('0.4.2'), { version: '0.4.2', digest: null });
+});
+
 test('only approved https downloads, bounded bodies and fixed archive hashes', async () => {
   const target = { version: '0.4.2', digest: 'sha256:' + checksum };
   const sum = Buffer.from(checksum + '  codex-usage-monitor-0.4.2-win-x64.zip\n');

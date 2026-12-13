@@ -1,6 +1,6 @@
 # Security / 安全说明
 
-This preview runs local code under your Windows account. Review the release source, scripts, dependency locks and hashes before installing. The preview executable is unsigned. The Windows ZIP contains the corresponding project source.
+The monitor runs local code under your Windows account. Review the release source, scripts, dependency locks and hashes before installing. The Windows executable is unsigned. The Windows ZIP contains the corresponding project source.
 
 ## Choose the access you need
 
@@ -18,4 +18,4 @@ Manual notifications are the default. Enabling automatic updates allows the conf
 
 Use the repository's private vulnerability reporting channel if it is enabled. If unavailable, ask the maintainer for a private contact without disclosing sensitive details. Include the version, affected surface, impact and a minimal synthetic reproduction. Do not post live logs, credentials, client databases or private examples in public issues.
 
-The current preview is the maintenance target. No response-time guarantee is offered. See [Privacy](PRIVACY.md) for local files and network requests.
+The latest stable release is the maintenance target. No response-time guarantee is offered. See [Privacy](PRIVACY.md) for local files and network requests.

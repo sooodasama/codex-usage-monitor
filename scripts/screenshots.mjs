@@ -151,7 +151,7 @@ async function load(mode) {
           managed: true,
           installMode: 'zip',
           statusNote: '',
-          latestPluginVersion: '0.4.2',
+          latestPluginVersion: '0.4.3',
           updateAvailable: true,
         });
       return data;
